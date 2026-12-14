@@ -11,35 +11,34 @@
 
 <meta name="theme-color" content="#1c1813">
 
-<!-- Canonical URL -->
 <link rel="canonical" href="https://fateh-bensaali.github.io/fateh.bensaali/">
 
-<!-- Force HTTPS and clean Facebook tracking parameters -->
 <script>
 (function () {
-    if (window.location.protocol === "http:") {
-        window.location.replace(
-            "https://" + window.location.host +
-            window.location.pathname +
-            window.location.search +
-            window.location.hash
+    if (location.protocol === "http:") {
+        location.replace(
+            "https://" + location.host +
+            location.pathname +
+            location.search +
+            location.hash
         );
         return;
     }
 
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(location.search);
 
     if (params.has("fbclid")) {
         params.delete("fbclid");
 
         const query = params.toString();
 
-        const cleanURL =
-            window.location.pathname +
+        history.replaceState(
+            {},
+            document.title,
+            location.pathname +
             (query ? "?" + query : "") +
-            window.location.hash;
-
-        window.history.replaceState({}, document.title, cleanURL);
+            location.hash
+        );
     }
 })();
 </script>
@@ -141,18 +140,23 @@ h1 {
     max-width:44ch;
 }
 
+/* HERO BOARD */
+
 .board {
     position:relative;
-    height:310px;
+    height:380px;
+    width:260px;
+    overflow:visible;
 }
 
 .drag {
     position:absolute;
     cursor:grab;
-    touch-action:none;
     user-select:none;
+    touch-action:none;
     box-shadow:0 10px 25px rgba(0,0,0,.25);
     transform:rotate(var(--r));
+    transition:scale .25s;
 }
 
 .drag:active {
@@ -160,9 +164,9 @@ h1 {
 }
 
 .photo {
-    left:30px;
-    top:10px;
-    width:180px;
+    left:40px;
+    top:0;
+    width:170px;
     background:#fffdf8;
     color:#1d1f27;
     padding:10px 10px 4px;
@@ -171,7 +175,7 @@ h1 {
 }
 
 .photo div {
-    height:170px;
+    height:165px;
     display:grid;
     place-items:center;
     background:#1d1f27;
@@ -183,35 +187,56 @@ h1 {
     font:500 1.3rem Caveat,cursive;
 }
 
+/* Each sticker has its own position */
+
 .note {
-    padding:10px 16px;
-    font:700 1.35rem Caveat,cursive;
+    padding:8px 13px;
+    font:700 1.25rem Caveat,cursive;
     color:#1d1f27;
+    white-space:nowrap;
+    z-index:2;
 }
 
 .n1 {
-    left:0;
-    top:232px;
+    left:50px;
+    top:330px;
     background:#ffd86b;
     --r:5deg;
 }
 
 .n2 {
-    left:140px;
-    top:252px;
+    left:0;
+    top:215px;
     background:#9fe3d3;
     --r:-6deg;
 }
 
 .n3 {
-    left:165px;
-    top:0;
+    left:140px;
+    top:215px;
     background:#ffb4a2;
     --r:8deg;
 }
 
+.n4 {
+    left:0;
+    top:270px;
+    background:#c9b8ff;
+    --r:-4deg;
+}
+
+.n5 {
+    left:145px;
+    top:275px;
+    background:#a8d5ff;
+    --r:4deg;
+}
+
+/* SECTIONS */
+
 section {
     padding:48px 0 0;
+    position:relative;
 }
 
 h2 {
@@ -275,84 +300,7 @@ li::marker {
     font-size:13px;
 }
 
-footer {
-    margin:56px 0 0;
-    padding:32px 0;
-    border-top:1px solid var(--line);
-}
-
-footer p {
-    margin:4px 0;
-}
-
-@media(max-width:700px) {
-    .hero {
-        grid-template-columns:1fr;
-    }
-
-    .two {
-        grid-template-columns:1fr;
-    }
-
-    .board {
-        width:260px;
-        margin:0 auto;
-    }
-}
-
-@media print {
-    :root,:root.light {
-        --bg:#fff;
-        --card:#fff;
-        --text:#000;
-        --muted:#333;
-        --line:#ccc;
-        --accent:#000;
-        --accent2:#333;
-    }
-
-    .board,button,.top {
-        display:none;
-    }
-
-    .hero {
-        grid-template-columns:1fr;
-        padding-top:0;
-    }
-
-    .card {
-        break-inside:avoid;
-        padding:14px;
-    }
-
-    section {
-        padding-top:24px;
-    }
-
-    h2 {
-        break-after:avoid;
-    }
-}
-
-/* Stickers */
-
-.drag,.sticker {
-    transition:rotate .25s,scale .25s,translate .25s;
-}
-
-.drag:hover {
-    animation:wiggle .6s ease-in-out infinite;
-    scale:1.08;
-    z-index:50;
-}
-
-.drag:active {
-    animation:none;
-}
-
-section,footer {
-    position:relative;
-}
+/* STICKERS */
 
 .sticker {
     position:absolute;
@@ -369,17 +317,71 @@ section,footer {
     touch-action:none;
     user-select:none;
     rotate:var(--r);
+    z-index:3;
 }
 
+/* SKILL STICKERS */
+
+.tags span.peel,
+.card.peel {
+    position:relative;
+    color:#1d1f27;
+    border:3px solid #fffdf8;
+    box-shadow:0 4px 10px rgba(0,0,0,.3);
+    rotate:var(--r);
+    cursor:grab;
+    touch-action:none;
+    user-select:none;
+    transition:rotate .25s,scale .25s;
+}
+
+.tags span.peel {
+    border-radius:12px;
+    font-weight:600;
+    padding:5px 12px;
+}
+
+.tags:has(.peel) {
+    gap:12px 10px;
+    margin-top:16px;
+    padding:4px 0;
+}
+
+.card.peel.big {
+    border-width:6px;
+    border-radius:22px;
+}
+
+.card.peel .meta {
+    color:#1d1f27;
+}
+
+/* HOVER EFFECTS */
+
+.drag:hover,
 .sticker:hover {
     animation:wiggle .6s ease-in-out infinite;
-    scale:1.18;
+    scale:1.08;
     z-index:50;
 }
 
-.sticker:active {
-    cursor:grabbing;
+.tags span.peel:hover,
+.card.peel:hover {
+    animation:wiggle .6s ease-in-out infinite;
+    scale:1.12;
+    z-index:50;
+}
+
+.card.peel:hover {
+    scale:1.04;
+}
+
+.drag:active,
+.sticker:active,
+.tags span.peel:active,
+.card.peel:active {
     animation:none;
+    cursor:grabbing;
 }
 
 @keyframes wiggle {
@@ -404,7 +406,35 @@ section,footer {
     }
 }
 
+/* FOOTER */
+
+footer {
+    margin:56px 0 0;
+    padding:32px 0;
+    border-top:1px solid var(--line);
+    position:relative;
+}
+
+footer p {
+    margin:4px 0;
+}
+
+/* RESPONSIVE */
+
 @media(max-width:700px) {
+    .hero {
+        grid-template-columns:1fr;
+    }
+
+    .board {
+        width:260px;
+        margin:0 auto;
+    }
+
+    .two {
+        grid-template-columns:1fr;
+    }
+
     .sticker {
         font-size:1.1rem;
         top:36px;
@@ -413,89 +443,70 @@ section,footer {
 }
 
 @media(prefers-reduced-motion:reduce) {
-    .drag:hover,.sticker:hover {
-        animation:none;
+    *,
+    *::before,
+    *::after {
+        animation:none!important;
+        transition:none!important;
     }
 }
 
+/* PRINT */
+
 @media print {
+    :root,
+    :root.light {
+        --bg:#fff;
+        --card:#fff;
+        --text:#000;
+        --muted:#333;
+        --line:#ccc;
+        --accent:#000;
+        --accent2:#333;
+    }
+
+    .board,
+    button,
+    .top,
     .sticker {
         display:none;
     }
-}
 
-/* Skills, certificates and study stickers */
-
-.tags span.peel,.card.peel {
-    position:relative;
-    color:#1d1f27;
-    border:3px solid #fffdf8;
-    box-shadow:0 4px 10px rgba(0,0,0,.3);
-    rotate:var(--r);
-    cursor:grab;
-    touch-action:none;
-    user-select:none;
-    transition:rotate .25s,scale .25s,translate .25s;
-}
-
-.tags span.peel {
-    border-radius:12px;
-    font-weight:600;
-    padding:5px 12px;
-}
-
-.tags:has(.peel) {
-    gap:12px 10px;
-    margin-top:16px;
-    padding:4px 0;
-}
-
-.card.peel.big {
-    border-width:6px;
-    border-radius:22px;
-}
-
-.card.peel .meta {
-    color:#1d1f27;
-}
-
-.tags span.peel:hover,.card.peel:hover {
-    animation:wiggle .6s ease-in-out infinite;
-    scale:1.12;
-    z-index:50;
-}
-
-.card.peel:hover {
-    scale:1.04;
-}
-
-.tags span.peel:active,.card.peel:active {
-    animation:none;
-    cursor:grabbing;
-}
-
-@media(prefers-reduced-motion:reduce) {
-    .tags span.peel:hover,.card.peel:hover {
-        animation:none;
+    .hero {
+        grid-template-columns:1fr;
+        padding-top:0;
     }
-}
 
-@media print {
-    .tags span.peel,.card.peel {
+    .card {
+        break-inside:avoid;
+        padding:14px;
+    }
+
+    section {
+        padding-top:24px;
+    }
+
+    h2 {
+        break-after:avoid;
+    }
+
+    .tags span.peel,
+    .card.peel {
         background:none!important;
         color:#000;
         border:1px solid #ccc;
         box-shadow:none;
         rotate:none;
-        left:0!important;
-        top:0!important;
     }
 }
 </style>
 </head>
 
 <body>
+
 <div class="wrap">
+
+    <!-- TOP BAR -->
 
     <div class="top">
         <span>Alger · <span id="clock">--:--:--</span></span>
@@ -505,6 +516,7 @@ section,footer {
     <!-- HERO -->
 
     <header class="hero">
+
         <div>
             <p class="hand">salut, moi c'est</p>
 
@@ -520,23 +532,27 @@ section,footer {
         </div>
 
         <div class="board">
+
             <div class="drag photo">
                 <div>FB</div>
                 <p>c'est moi</p>
             </div>
 
-            <div class="drag note n3">glissez-moi →</div>
+            <div class="drag note n1">glissez-moi →</div>
             <div class="drag note n2">VMware</div>
             <div class="drag note n3">Red Hat</div>
-            <div class="drag note n1">OpenShift</div>
-            <div class="drag note n2">Servers</div>
+            <div class="drag note n4">OpenShift</div>
+            <div class="drag note n5">Servers</div>
+
         </div>
+
     </header>
 
     <!-- EXPERIENCE -->
 
     <section>
-        <span class="sticker" aria-hidden="true" style="background:#ffb4a2;--r:8deg">🚀 deploy!</span>
+
+        <span class="sticker" style="background:#ffb4a2;--r:8deg">🚀 deploy!</span>
 
         <p class="hand">mon parcours,</p>
         <h2>là où j'ai travaillé</h2>
@@ -544,12 +560,13 @@ section,footer {
         <div class="stack">
 
             <article class="card">
+
                 <p class="meta">Avr. 2023 – Présent · Alger</p>
 
                 <h3>Ingénieur Systèmes Senior · Natixis Algérie</h3>
 
                 <ul>
-                    <li>Administration VMware Vcenter, HPE Alletra Primera OneView.</li>
+                    <li>Administration VMware vCenter, HPE Alletra Primera OneView.</li>
                     <li>Gestion et supervision d'infrastructures serveurs critiques pour assurer la continuité des services bancaires.</li>
                     <li>Administration réseau avancée : segmentation VLAN et diagnostic sur équipements Cisco, Huawei et pare-feu Fortinet.</li>
                     <li>Mise en œuvre, test et validation des sauvegardes et des plans de reprise d'activité (Veeam B&R, Veritas).</li>
@@ -563,9 +580,11 @@ section,footer {
                     <li>Red Hat OpenShift (OCP) : déploiement complet de clusters, gestion du cycle de vie, mises à niveau de la plateforme, dépannage approfondi (analyse des logs d'infrastructure, état des nœuds CoreOS).</li>
                     <li>Déploiement et configuration de l'architecture VDI VMware Horizon : Connection Servers, passerelles Unified Access Gateway (UAG), pools de bureaux virtuels instantanés ou persistants.</li>
                 </ul>
+
             </article>
 
             <article class="card">
+
                 <p class="meta">Fév. 2020 – Avr. 2023 · Alger</p>
 
                 <h3>Administrateur Systèmes et Réseaux · INCT</h3>
@@ -578,9 +597,11 @@ section,footer {
                     <li>Exploitation de l'environnement virtuel VMware ESXi et vCenter Server.</li>
                     <li>Administration réseau avancée : segmentation VLAN et diagnostic sur équipements Cisco, Huawei et pare-feu Fortinet.</li>
                 </ul>
+
             </article>
 
             <article class="card">
+
                 <p class="meta">Sept. 2017 – Fév. 2020 · Alger</p>
 
                 <h3>Développeur Web · Indépendant</h3>
@@ -589,15 +610,18 @@ section,footer {
                     <li>Conception et développement d'interfaces web responsives (HTML5, CSS3, JavaScript).</li>
                     <li>Développement backend avec Python, Django et bases de données SQL.</li>
                 </ul>
+
             </article>
 
         </div>
+
     </section>
 
     <!-- SKILLS -->
 
     <section>
-        <span class="sticker" aria-hidden="true" style="background:#ffd86b;--r:-7deg">🐧 linux</span>
+
+        <span class="sticker" style="background:#ffd86b;--r:-7deg">🐧 linux</span>
 
         <p class="hand">surtout de l'infra,</p>
         <h2>ce que je maîtrise</h2>
@@ -690,17 +714,20 @@ section,footer {
             </div>
 
         </div>
+
     </section>
 
     <!-- CERTIFICATIONS -->
 
     <section>
-        <span class="sticker" aria-hidden="true" style="background:#9fe3d3;--r:6deg">🛡️ secure</span>
+
+        <span class="sticker" style="background:#9fe3d3;--r:6deg">🛡️ secure</span>
 
         <p class="hand">toujours en train d'apprendre,</p>
         <h2>certifications & formations</h2>
 
         <div class="card">
+
             <div class="tags">
                 <span class="peel" style="background:#9fe3d3;--r:3deg">Cisco CCNA 200-301</span>
                 <span class="peel" style="background:#c9b8ff;--r:-2deg">Cisco CCNP Enterprise (formation)</span>
@@ -711,13 +738,16 @@ section,footer {
                 <span class="peel" style="background:#c9b8ff;--r:3deg">ISO 27001:2013 Lead Auditor (formation)</span>
                 <span class="peel" style="background:#a8d5ff;--r:-2deg">Alcatel-Lucent OmniPCX Enterprise</span>
             </div>
+
         </div>
+
     </section>
 
     <!-- EDUCATION -->
 
     <section>
-        <span class="sticker" aria-hidden="true" style="background:#c9b8ff;--r:-6deg">📚 learning</span>
+
+        <span class="sticker" style="background:#c9b8ff;--r:-6deg">📚 learning</span>
 
         <p class="hand">sur les bancs,</p>
         <h2>mes études</h2>
@@ -737,12 +767,14 @@ section,footer {
             </div>
 
         </div>
+
     </section>
 
     <!-- LANGUAGES -->
 
     <section>
-        <span class="sticker" aria-hidden="true" style="background:#ffd86b;--r:7deg">🎓 USTHB</span>
+
+        <span class="sticker" style="background:#ffd86b;--r:7deg">🎓 USTHB</span>
 
         <p class="hand">aussi,</p>
         <h2>les langues</h2>
@@ -754,12 +786,14 @@ section,footer {
                 <span>Anglais : professionnel</span>
             </div>
         </div>
+
     </section>
 
     <!-- CONTACT -->
 
     <footer>
-        <span class="sticker" aria-hidden="true" style="background:#9fe3d3;--r:-8deg">💬 مرحبا</span>
+
+        <span class="sticker" style="background:#9fe3d3;--r:-8deg">💬 مرحبا</span>
 
         <p class="hand">si vous voulez,</p>
         <h2>dites bonjour</h2>
@@ -782,107 +816,105 @@ section,footer {
                 LinkedIn : Fateh Bensaali
             </a>
         </p>
+
     </footer>
 
 </div>
 
 <script>
 
-// Algerian clock
+// ALGERIA CLOCK
 
 const clock = document.getElementById('clock');
 
-const tick = () => {
+function tick() {
     clock.textContent = new Date().toLocaleTimeString(
         'fr-FR',
         { timeZone:'Africa/Algiers' }
     );
-};
+}
 
 tick();
-setInterval(tick, 1000);
+setInterval(tick,1000);
 
 
-// Dark / Light mode
+// DARK / LIGHT MODE
 
 const btn = document.getElementById('lights');
 
 btn.onclick = () => {
+
     const light = document.documentElement.classList.toggle('light');
 
     btn.textContent = light
         ? 'éteindre la lumière'
         : 'allumer la lumière';
+
 };
 
 
-// Drag and drop
+// DRAG AND DROP
 
-let z = 1;
+let z = 10;
 
-document.querySelectorAll('.drag,.sticker').forEach(el => {
+function makeDraggable(el) {
 
-    let sx, sy, on = false;
+    let startX = 0;
+    let startY = 0;
+    let originalX = 0;
+    let originalY = 0;
+    let dragging = false;
 
-    el.onpointerdown = e => {
+    el.addEventListener('pointerdown', e => {
 
-        on = true;
+        if (e.button !== undefined && e.button !== 0) return;
+
+        dragging = true;
 
         el.setPointerCapture(e.pointerId);
 
-        sx = e.clientX - el.offsetLeft;
-        sy = e.clientY - el.offsetTop;
+        const rect = el.getBoundingClientRect();
+
+        originalX = rect.left;
+        originalY = rect.top;
+
+        startX = e.clientX;
+        startY = e.clientY;
 
         el.style.zIndex = ++z;
-    };
 
-    el.onpointermove = e => {
+    });
 
-        if (!on) return;
+    el.addEventListener('pointermove', e => {
 
-        el.style.left = e.clientX - sx + 'px';
-        el.style.top = e.clientY - sy + 'px';
+        if (!dragging) return;
+
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        el.style.position = 'fixed';
+        el.style.left = (originalX + dx) + 'px';
+        el.style.top = (originalY + dy) + 'px';
         el.style.right = 'auto';
-    };
+        el.style.zIndex = z;
 
-    el.onpointerup = el.onpointercancel = () => {
-        on = false;
-    };
+    });
 
-});
+    function stopDragging() {
+        dragging = false;
+    }
+
+    el.addEventListener('pointerup', stopDragging);
+    el.addEventListener('pointercancel', stopDragging);
+
+}
 
 
-// Draggable skill stickers
+// INITIALIZE DRAGGABLE ELEMENTS
 
-document.querySelectorAll('.peel').forEach(el => {
-
-    let sx, sy, on = false;
-
-    el.onpointerdown = e => {
-
-        on = true;
-
-        el.setPointerCapture(e.pointerId);
-
-        sx = e.clientX - (parseFloat(el.style.left) || 0);
-        sy = e.clientY - (parseFloat(el.style.top) || 0);
-
-        el.style.zIndex = ++z;
-    };
-
-    el.onpointermove = e => {
-
-        if (!on) return;
-
-        el.style.left = e.clientX - sx + 'px';
-        el.style.top = e.clientY - sy + 'px';
-    };
-
-    el.onpointerup = el.onpointercancel = () => {
-        on = false;
-    };
-
-});
+document.querySelectorAll(
+    '.drag, .sticker, .tags span.peel, .card.peel'
+).forEach(makeDraggable);
 
 </script>
 
