@@ -308,8 +308,7 @@ li::marker {
     font:700 1.35rem Caveat,cursive;
     color:#1d1f27;
     box-shadow:0 6px 16px rgba(0,0,0,.3);
-    cursor:grab;
-    touch-action:none;
+    cursor:default;
     user-select:none;
     rotate:var(--r);
     z-index:3;
@@ -324,10 +323,8 @@ li::marker {
     border:3px solid #fffdf8;
     box-shadow:0 4px 10px rgba(0,0,0,.3);
     rotate:var(--r);
-    cursor:grab;
-    touch-action:none;
+    cursor:default;
     user-select:none;
-    transition:rotate .25s,scale .25s;
 }
 
 .tags span.peel {
@@ -349,50 +346,6 @@ li::marker {
 
 .card.peel .meta {
     color:#1d1f27;
-}
-
-/* HOVER EFFECTS (only on the draggable stickers, not the hero board) */
-
-.sticker:hover {
-    animation:wiggle .6s ease-in-out infinite;
-    scale:1.08;
-    z-index:50;
-}
-
-.tags span.peel:hover,
-.card.peel:hover {
-    animation:wiggle .6s ease-in-out infinite;
-    scale:1.12;
-    z-index:50;
-}
-
-.card.peel:hover {
-    scale:1.04;
-}
-
-.sticker:active,
-.tags span.peel:active,
-.card.peel:active {
-    animation:none;
-    cursor:grabbing;
-}
-
-@keyframes wiggle {
-    0%,100% {
-        rotate:-8deg;
-    }
-
-    25% {
-        rotate:7deg;
-    }
-
-    50% {
-        rotate:-5deg;
-    }
-
-    75% {
-        rotate:9deg;
-    }
 }
 
 /* FOOTER */
@@ -840,66 +793,6 @@ btn.onclick = () => {
         : 'allumer la lumière';
 
 };
-
-
-// DRAG AND DROP (stickers and skill tags only; the hero board notes stay fixed)
-
-let z = 10;
-
-function makeDraggable(el) {
-
-    let startX = 0;
-    let startY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let dragging = false;
-
-    el.addEventListener('pointerdown', e => {
-
-        if (e.button !== undefined && e.button !== 0) return;
-
-        dragging = true;
-
-        el.setPointerCapture(e.pointerId);
-
-        startX = e.clientX - currentX;
-        startY = e.clientY - currentY;
-
-        el.style.zIndex = ++z;
-
-    });
-
-    el.addEventListener('pointermove', e => {
-
-        if (!dragging) return;
-
-        currentX = e.clientX - startX;
-        currentY = e.clientY - startY;
-
-        el.style.translate = `${currentX}px ${currentY}px`;
-        el.style.zIndex = z;
-
-    });
-
-    function stopDragging(e) {
-        if (!dragging) return;
-        dragging = false;
-        if (e && el.hasPointerCapture(e.pointerId)) {
-            el.releasePointerCapture(e.pointerId);
-        }
-    }
-
-    el.addEventListener('pointerup', stopDragging);
-    el.addEventListener('pointercancel', stopDragging);
-
-}
-
-
-// INITIALIZE DRAGGABLE ELEMENTS
-
-document.querySelectorAll(
-    '.sticker, .tags span.peel, .card.peel'
-).forEach(makeDraggable);
 
 </script>
 
