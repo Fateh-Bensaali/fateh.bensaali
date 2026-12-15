@@ -141,7 +141,7 @@ h1 {
     max-width:44ch;
 }
 
-/* HERO BOARD */
+/* HERO BOARD (fixed: no drag, no wiggle) */
 
 .board {
     position:relative;
@@ -152,16 +152,10 @@ h1 {
 
 .drag {
     position:absolute;
-    cursor:grab;
+    cursor:default;
     user-select:none;
-    touch-action:none;
     box-shadow:0 10px 25px rgba(0,0,0,.25);
     transform:rotate(var(--r));
-    transition:scale .25s;
-}
-
-.drag:active {
-    cursor:grabbing;
 }
 
 .photo {
@@ -357,9 +351,8 @@ li::marker {
     color:#1d1f27;
 }
 
-/* HOVER EFFECTS */
+/* HOVER EFFECTS (only on the draggable stickers, not the hero board) */
 
-.drag:hover,
 .sticker:hover {
     animation:wiggle .6s ease-in-out infinite;
     scale:1.08;
@@ -377,7 +370,6 @@ li::marker {
     scale:1.04;
 }
 
-.drag:active,
 .sticker:active,
 .tags span.peel:active,
 .card.peel:active {
@@ -535,7 +527,7 @@ footer p {
                 <p>c'est moi</p>
             </div>
 
-            <div class="drag note n1">glissez-moi →</div>
+            <div class="drag note n1">Linux</div>
             <div class="drag note n2">VMware</div>
             <div class="drag note n3">Red Hat</div>
             <div class="drag note n4">OpenShift</div>
@@ -850,7 +842,7 @@ btn.onclick = () => {
 };
 
 
-// DRAG AND DROP
+// DRAG AND DROP (stickers and skill tags only; the hero board notes stay fixed)
 
 let z = 10;
 
@@ -906,7 +898,7 @@ function makeDraggable(el) {
 // INITIALIZE DRAGGABLE ELEMENTS
 
 document.querySelectorAll(
-    '.drag, .sticker, .tags span.peel, .card.peel'
+    '.sticker, .tags span.peel, .card.peel'
 ).forEach(makeDraggable);
 
 </script>
